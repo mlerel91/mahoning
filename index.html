@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahoning: Film for Life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <img src="assets/mahoning-logo.svg" alt="The Mahoning Drive-In logo" class="logo" />
+        <div>
+          <p class="eyebrow">Drive-In Companion</p>
+          <h1>Film for Life</h1>
+        </div>
+      </header>
+
+      <main>
+        <section id="now-showing" class="tab-panel active">
+          <h2>Now Showing</h2>
+          <p class="lead">Curated double-features, one tap to tickets.</p>
+          <article class="card">
+            <p class="meta">Friday, Oct 25 • Gates 7:30 PM</p>
+            <h3>Night of the Living Dead + Return of the Living Dead</h3>
+            <p>
+              A graveyard-to-midnight undead marathon with trailers, shorts, and full drive-in energy.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="https://www.mahoningdit.com/" target="_blank" rel="noreferrer">Buy Tickets</a>
+              <button class="btn ghost" data-favorite>♡ Favorite</button>
+            </div>
+          </article>
+
+          <article class="card split">
+            <div>
+              <h3>Can’t miss tonight?</h3>
+              <p>Add this show to your calendar and get reminders before gate opens.</p>
+            </div>
+            <button class="btn secondary">Add to Calendar</button>
+          </article>
+        </section>
+
+        <section id="double-feature" class="tab-panel">
+          <h2>Double Feature Generator</h2>
+          <p class="lead">Your signature Mahoning pairing engine.</p>
+          <form id="generator" class="card">
+            <label>
+              Movie title
+              <input id="movie-input" placeholder="e.g. The Fog" required />
+            </label>
+            <label>
+              Genre vibe
+              <select id="genre-select">
+                <option>Any</option>
+                <option>Horror</option>
+                <option>Sci-Fi</option>
+                <option>Action</option>
+                <option>Cult Classic</option>
+              </select>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="film-toggle" checked />
+              35mm only
+            </label>
+            <button class="btn primary" type="submit">Generate Pairing</button>
+          </form>
+          <article id="pairing-result" class="card hidden"></article>
+        </section>
+
+        <section id="podcast" class="tab-panel">
+          <h2>Podcast</h2>
+          <article class="card">
+            <h3>Episode 84: VHS Dreams at the Drive-In</h3>
+            <p>
+              Behind-the-scenes programming stories, collector talk, and this week’s recommendation queue.
+            </p>
+            <div class="actions">
+              <button class="btn primary">Play Episode</button>
+              <button class="btn ghost">Save</button>
+              <button class="btn ghost">Share</button>
+            </div>
+          </article>
+        </section>
+
+        <section id="shop" class="tab-panel">
+          <h2>Shop</h2>
+          <p class="lead">Merch, posters, and vendors in one place.</p>
+          <article class="card">
+            <h3>Mahoning Merch Store</h3>
+            <p>Browse Merchbin directly or open the full store for checkout.</p>
+            <div class="actions">
+              <a class="btn primary" href="https://merchbin.net/collections/mahoning-drive-in-theater" target="_blank" rel="noreferrer">Open Merchbin</a>
+            </div>
+            <iframe
+              class="shop-frame"
+              src="https://merchbin.net/collections/mahoning-drive-in-theater"
+              title="Mahoning merch store"
+              loading="lazy"
+            ></iframe>
+          </article>
+        </section>
+
+        <section id="profile" class="tab-panel">
+          <h2>Profile</h2>
+          <article class="card">
+            <p class="meta">Season Stats</p>
+            <h3>You’ve attended 8 shows</h3>
+            <p>Badge unlocked: <strong>Midnight Maniac</strong></p>
+            <ul>
+              <li>Saved Shows: 3</li>
+              <li>Favorite Genre: Horror</li>
+              <li>35mm Preference: Enabled</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="now-showing">Now Showing</button>
+        <button class="nav-btn" data-tab="double-feature">Double Feature</button>
+        <button class="nav-btn" data-tab="podcast">Podcast</button>
+        <button class="nav-btn" data-tab="shop">Shop</button>
+        <button class="nav-btn" data-tab="profile">Profile</button>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
